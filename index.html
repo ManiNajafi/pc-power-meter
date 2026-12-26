@@ -1,0 +1,195 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مصرف برق سیستم</title>
+<!-- UI pass based on "unslop" by Damir Sokolovsky (@heydamir), CC BY 4.0 -->
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fafafa,#141415);--card:light-dark(#fff,#19191b);--up:light-dark(#f4f4f5,#232325);--ink:light-dark(#171717,#ededed);--sub:light-dark(#525252,#a1a1a6);--mute:light-dark(#6b6b6b,#8d8d93);--line:light-dark(#17171716,#ededed17);--bar:light-dark(#c9c9cc,#4a4a4e);--acc:light-dark(#1c6b4a,#62c196);--on:light-dark(#fff,#10241a);--err:light-dark(#b42318,#f0938b);--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 Vazirmatn,"Segoe UI",Tahoma,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:24px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+h1,h2,p{margin:0;font-weight:500}h1{font-size:20px}h2{font-size:17px}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+header,h2,summary,.lab,button{display:flex;align-items:center;gap:8px}
+header{gap:12px;min-height:40px}
+.logo{width:36px;height:36px;border-radius:10px;background:#1c6b4a;color:#fff;display:grid;place-items:center}
+.live{margin-inline-start:auto;display:flex;align-items:center;gap:8px;color:var(--sub);font-size:14px}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}.live.off::before{background:var(--err)}
+h2 .i,summary .i,.lab .i{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.top{display:grid;grid-template-columns:400px minmax(0,1fr);gap:16px}
+/* the meter: the one bright object, same enamel face in both themes */
+.meter{background:#f1efe8;color:#22231f;border-radius:20px;padding:20px 24px 24px;border:1px solid #d9d5c8;box-shadow:inset 0 0 0 6px #fbfaf6,inset 0 0 0 7px #cfcabb;display:grid;justify-items:center}
+.meter>svg{width:100%;max-width:320px;display:block}
+.meter text{text-anchor:middle;fill:#5b5a52;font-size:12px;direction:ltr}
+#needle{transform-origin:160px 150px;transition:transform .5s var(--ease)}
+.watt{margin-top:-52px;text-align:center;line-height:1.2}.watt b{font-size:44px;font-weight:600;display:block}
+.watt span{color:#5b5a52;font-size:14px}
+.slit{position:relative;overflow:hidden;width:240px;height:20px;margin:16px 0;border-radius:4px;background:#1d1e1b;border:3px solid #b9b4a4;direction:ltr}
+.disc{position:absolute;inset:3px 0;width:480px;background:repeating-linear-gradient(90deg,#c9c9c4 0 2px,#96968f 2px 8px);animation:spin 6s linear infinite}
+.disc::before,.disc::after{content:"";position:absolute;inset-block:0;left:100px;width:16px;background:#c22f1f}.disc::after{left:340px}
+@keyframes spin{from{transform:translateX(-240px)}to{transform:none}}
+.reg{display:flex;direction:ltr;gap:3px;align-items:center}
+.reg i{font-style:normal;width:28px;height:36px;border-radius:4px;background:#232420;color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:inset 0 6px 6px #0008,inset 0 -6px 6px #0008}
+.reg i.r{background:#a92a1c}.reg em{font-style:normal;font-size:20px;line-height:1}
+.cap{font-size:14px;color:#5b5a52;margin-top:8px}
+.parts{display:grid;align-content:space-between;gap:16px}
+.part{display:grid;grid-template-columns:40px 1fr auto;column-gap:12px;align-items:center}
+.tile{grid-row:span 2;width:40px;height:40px;border-radius:10px;background:var(--up);display:grid;place-items:center;color:var(--sub)}.tile .i{width:20px;height:20px}
+.part b{font-weight:500}.track{grid-column:2/4;height:6px;border-radius:3px;background:var(--up);overflow:hidden}
+.track i{display:block;height:100%;border-radius:3px;background:var(--bar);transform-origin:right;transition:transform .5s var(--ease)}.part.max .track i{background:var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.head{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;margin-bottom:20px}
+label{display:grid;gap:4px;font-size:14px;color:var(--sub)}
+input{font:inherit;color:var(--ink);background:var(--up);border:1px solid var(--line);border-radius:8px;height:40px;padding:0 12px;width:168px}
+.date{direction:ltr;text-align:end}
+button{font:inherit;height:40px;border:1px solid var(--line);background:var(--up);color:var(--ink);border-radius:8px;padding:0 16px;cursor:pointer;transition:background-color .15s,transform .15s}
+button:hover{background:color-mix(in srgb,var(--up),var(--ink) 8%)}button:active{transform:scale(.98)}
+button.main{background:var(--acc);color:var(--on);border-color:transparent}button.main:hover{background:color-mix(in srgb,var(--acc),var(--ink) 12%)}
+button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+button.link{height:auto;padding:0;border:0;background:none;color:var(--acc);font-size:17px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}
+.sum>div{border:1px solid var(--line);border-radius:12px;padding:16px}.sum .lab{color:var(--sub);font-size:14px}
+.sum b{display:flex;align-items:center;min-height:40px;font-size:24px;font-weight:500;gap:6px}.sum small{font-size:14px;font-weight:400;color:var(--sub)}
+.mute{color:var(--mute);font-size:14px}
+.chart{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;margin-top:16px}
+.ax{display:flex;flex-direction:column;justify-content:space-between;height:200px;font-size:13px;color:var(--mute);line-height:0;padding-block:0}
+.plot{height:200px;display:flex;align-items:end;gap:clamp(2px,.6vw,6px);border-block:1px solid var(--line);background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat}
+.plot div{flex:1;max-width:56px;min-width:0;background:var(--bar);border-radius:4px 4px 0 0;min-height:2px;transition:background-color .15s}.plot div:hover{background:var(--sub)}.plot div.hot{background:var(--acc)}
+.xs{grid-column:2;display:flex;gap:clamp(2px,.6vw,6px);font-size:13px;color:var(--mute);padding-top:4px}.xs span{flex:1;max-width:56px;min-width:0;text-align:center;white-space:nowrap}
+.empty{display:grid;justify-items:center;gap:8px;padding:32px 0;color:var(--mute)}.empty .i{width:32px;height:32px}
+.err{color:var(--err)}
+summary{cursor:pointer;list-style:none;font-size:17px;font-weight:500}summary::-webkit-details-marker{display:none}
+summary .chev{margin-inline-start:auto;transition:transform .2s var(--ease)}details[open] .chev{transform:rotate(180deg)}
+fieldset{border:0;border-top:1px solid var(--line);margin:20px 0 0;padding:20px 0 0}legend{float:right;width:100%;margin-bottom:4px;font-weight:500}legend+*{clear:both}
+fieldset .row{margin-top:16px}.tier{align-items:end}.no{width:40px;height:40px;border-radius:8px;background:var(--up);display:grid;place-items:center;color:var(--sub)}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.sum{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){main{padding:12px}.card{padding:16px}.sum{gap:8px}.sum b{font-size:20px}label,input{width:100%}.row>label{flex:1 1 130px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation-play-state:paused!important}}
+</style>
+</head>
+<body>
+<!-- Icons follow lucide (ISC) -->
+<svg style="display:none">
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+<symbol id="gpu" viewBox="0 0 24 24"><path d="M2 4v17M2 6h18a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H2M7 17v3h6v-3"/><circle cx="8.5" cy="11.5" r="2.5"/><circle cx="16" cy="11.5" r="2.5"/></symbol>
+<symbol id="board" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M11 9h4a2 2 0 0 0 2-2V3M7 21v-4a2 2 0 0 1 2-2h4"/><circle cx="9" cy="9" r="2"/><circle cx="15" cy="15" r="2"/></symbol>
+<symbol id="plug" viewBox="0 0 24 24"><path d="M12 22v-5M9 8V2M15 8V2M18 8v4a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V8z"/></symbol>
+<symbol id="mon" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16M8 17v-4M13 17V6M18 17V9"/></symbol>
+<symbol id="coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.1 10.4A6 6 0 1 1 10.3 18M7 6h1v4"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="gauge" viewBox="0 0 24 24"><path d="m12 14 4-4M3.3 19a10 10 0 1 1 17.4 0"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8M21 3v5h-5M12 7v5l3 2"/></symbol>
+<symbol id="tune" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+</svg>
+<main>
+<header><span class="logo"><svg class="i"><use href="#bolt"/></svg></span><h1>مصرف برق سیستم</h1><span class="live" id="live" role="status">در حال اتصال</span></header>
+
+<div class="top">
+<section class="meter" aria-label="کنتور لحظه‌ای">
+<svg viewBox="0 0 320 190" aria-hidden="true"><g id="ticks"></g><g id="needle"><path d="M160 52 164 100H156Z" fill="#c22f1f"/></g></svg>
+<div class="watt"><b id="wall">…</b><span>وات از پریز</span></div>
+<div class="slit" aria-hidden="true"><div class="disc" id="disc"></div></div>
+<div class="reg" id="reg" role="img"></div><div class="cap">کیلووات‌ساعت، امروز</div>
+</section>
+<section class="card parts"><h2><svg class="i"><use href="#bolt"/></svg>برق کجا مصرف می‌شود</h2><div id="parts" style="display:grid;gap:20px"></div>
+<p class="mute">پردازنده و گرافیک از سنسور خوانده می‌شوند و بقیه برآورد است.</p></section>
+</div>
+
+<section class="card">
+<div class="head"><h2><svg class="i"><use href="#chart"/></svg>گزارش بازه</h2>
+<div class="row"><button type="button" data-q="day"><svg class="i"><use href="#sun"/></svg>امروز</button><button type="button" data-q="month"><svg class="i"><use href="#cal"/></svg>این ماه</button><button type="button" data-q="prev"><svg class="i"><use href="#back"/></svg>ماه قبل</button></div></div>
+<form class="row" id="f">
+<label>از تاریخ<input class="date" id="from" required placeholder="1405/10/01"></label>
+<label>تا تاریخ<input class="date" id="to" required placeholder="1405/10/30"></label>
+<button class="main"><svg class="i"><use href="#check"/></svg>محاسبه</button>
+</form><div id="out" aria-live="polite"></div></section>
+
+<section class="card"><details id="set"><summary><svg class="i"><use href="#tune"/></svg>نرخ برق و کالیبراسیون<svg class="i chev"><use href="#chev"/></svg></summary>
+<form id="s">
+<fieldset><legend><span class="lab"><svg class="i"><use href="#coins"/></svg>نرخ برق</span></legend>
+<p class="mute">نرخ‌ها را از قبض خودتان وارد کنید. سقف پله‌ها برای ۳۰ روز است و سقف پله‌ی آخر باید خالی بماند.</p>
+<div id="tiers"></div>
+<div class="row"><button type="button" id="add"><svg class="i"><use href="#plus"/></svg>افزودن پله</button></div>
+<div class="row">
+<label>مصرف ماهانه‌ی بقیه‌ی خانه (kWh)<input type="number" step="any" min="0" id="house"></label>
+<label>مالیات و عوارض (٪)<input type="number" step="any" min="0" id="extra"></label>
+</div></fieldset>
+<fieldset><legend><span class="lab"><svg class="i"><use href="#gauge"/></svg>کالیبراسیون</span></legend>
+<p class="mute">اگر وات‌متر پریزی دارید، وات قطعات بدون سنسور را طوری تغییر دهید که عدد کنتور بالا با وات‌متر یکی شود. تغییر روی گزارش‌های قبلی هم اعمال می‌شود.</p>
+<div class="row">
+<label>قطعات بدون سنسور (وات)<input type="number" step="any" min="0" id="base"></label>
+<label>بازده پاور (٪)<input type="number" step="any" min="50" max="100" id="eff"></label>
+<label>مانیتور (وات)<input type="number" step="any" min="0" id="mon-w"></label>
+</div></fieldset>
+<div class="row" style="margin-top:24px;align-items:center"><button class="main"><svg class="i"><use href="#check"/></svg>ذخیره</button><span id="msg" role="status"></span></div>
+</form></details></section>
+</main>
+<script>
+const $=i=>document.getElementById(i), n=(v,d=0)=>v.toLocaleString('fa-IR',{maximumFractionDigits:d}), fa=s=>String(s).replace(/\d/g,c=>'۰۱۲۳۴۵۶۷۸۹'[c]), ic=i=>`<svg class="i"><use href="#${i}"/></svg>`;
+const MAX=350, angle=w=>-120+240*Math.min(Math.max(w,0),MAX)/MAX;
+let today,cfg;
+{let h='';for(let w=0;w<=MAX;w+=10){const a=(angle(w)-90)*Math.PI/180,big=w%50==0,p=r=>`${160+r*Math.cos(a)} ${150+r*Math.sin(a)}`;
+ h+=`<path d="M${p(118)}L${p(big?104:111)}" stroke="#22231f" stroke-width="${big?2:1}"/>`;
+ if(big)h+=`<text x="${160+132*Math.cos(a)}" y="${154+132*Math.sin(a)}">${fa(w)}</text>`}$('ticks').innerHTML=h}
+$('needle').style.transform=`rotate(${angle(0)}deg)`;
+async function api(u,o){const r=await fetch(u,o),j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||'مقدار واردشده معتبر نیست.');return j}
+function live(ok,t){$('live').className=ok?'live':'live off';if($('live').textContent!=t)$('live').textContent=t}
+function spin(w){const a=$('disc').getAnimations()[0];if(a)a.playbackRate=w/100}
+function parts(j){const c=j.cpuWatts,g=j.gpuWatts,b=cfg.baseWatts,m=cfg.monitorWatts,loss=((c||0)+(g||0)+b)*(1/cfg.psuEfficiency-1);
+ const l=[['cpu','پردازنده',c],['gpu','گرافیک',g],['board','مادربرد، رم، دیسک و فن',b],['plug','تلفات پاور',loss]];if(m>0)l.push(['mon','مانیتور',m]);
+ const top=Math.max(...l.map(x=>x[2]||0));
+ $('parts').innerHTML=l.map(([i,t,w])=>`<div class="part${w===top?' max':''}"><span class="tile">${ic(i)}</span><span>${t}</span><b>${w==null?'سنسور در دسترس نیست':n(w)+' وات'}</b><span class="track"><i style="transform:scaleX(${(w||0)/(j.wallWatts||1)})"></i></span></div>`).join('')}
+async function now(){try{const j=await api('/api/now');cfg??=await api('/api/settings');today=j.today;
+ const w=j.wallWatts;$('wall').textContent=w==null?'—':n(w);$('needle').style.transform=`rotate(${angle(w||0)}deg)`;spin(w||0);parts(j);
+ w==null?live(false,'سنسورها در دسترس نیستند'):live(true,'در حال ثبت')
+ }catch{$('wall').textContent='—';spin(0);live(false,'ارتباط با سرویس قطع است')}}
+async function register(){if(!today)return;try{const j=await api('/api/report?'+new URLSearchParams({from:today,to:today}));
+ const [a,b]=j.kwh.toFixed(3).padStart(6,'0').split('.'),d=(s,c)=>[...s].map(x=>`<i class="${c}">${fa(x)}</i>`).join('');
+ $('reg').innerHTML=d(a,'')+'<em>٫</em>'+d(b,'r');$('reg').setAttribute('aria-label',n(j.kwh,3)+' کیلووات‌ساعت امروز')}catch{}}
+function press(q){document.querySelectorAll('[data-q]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q==q))}
+function quick(q){let [y,m]=today.split('/').map(Number),p=x=>String(x).padStart(2,'0');
+ if(q=='day'){$('from').value=$('to').value=today}
+ else if(q=='month'){$('from').value=`${y}/${p(m)}/01`;$('to').value=today}
+ else{if(--m<1){m=12;y--}
+  const leap=[1,5,9,13,17,22,26,30].includes(y%33),d=m<7?31:m<12||leap?30:29;
+  $('from').value=`${y}/${p(m)}/01`;$('to').value=`${y}/${p(m)}/${d}`}
+ press(q);report()}
+function openSettings(){$('set').open=true;$('set').scrollIntoView({block:'start'})}
+async function report(){const o=$('out');try{
+ const j=await api('/api/report?'+new URLSearchParams({from:$('from').value,to:$('to').value})),b=j.buckets;
+ const st=(i,t,v)=>`<div><span class="lab">${ic(i)}${t}</span><b>${v}</b></div>`,max=Math.max(...b.map(x=>x.kwh),1e-9),d=max<1?3:max<10?1:0;
+ const every=Math.ceil(b.length/(innerWidth<600?8:16)),lab=l=>{const p=l.split('/');return fa(p[2]?+p[2]:p[0].slice(2)+'/'+p[1])};
+ o.innerHTML=`<div class="sum">${st('bolt','مصرف',`<bdi>${n(j.kwh,j.kwh<1?3:1)}</bdi><small>kWh</small>`)}
+ ${st('coins','هزینه',j.costRial==null?'<button type="button" class="link" onclick="openSettings()">وارد کردن نرخ</button>':`${n(j.costRial/10)}<small>تومان</small>`)}
+ ${st('clock','مدت روشن بودن',`${n(j.hours,1)}<small>ساعت</small>`)}${st('gauge','میانگین',`${n(j.averageWatts)}<small>وات</small>`)}</div>`
+ +(j.startsBeforeRecording?`<p class="mute">ثبت از ${fa(j.recordingSince)} شروع شده و قبل از آن داده‌ای نیست.</p>`:'')
+ +(b.length?`<p class="mute">${b[0].label.length>7?'مصرف هر روز':'مصرف هر ماه'}، کیلووات‌ساعت</p><div class="chart"><div class="ax"><span>${n(max,d)}</span><span>${n(max/2,d+1)}</span><span>${n(0)}</span></div><div class="plot">${b.map(x=>`<div class="${x.kwh===max?'hot':''}" style="height:${x.kwh/max*100}%" title="${fa(x.label)}: ${n(x.kwh,3)} kWh، ${n(x.hours,1)} ساعت"></div>`).join('')}</div><div class="xs">${b.map((x,i)=>`<span>${i%every?'':lab(x.label)}</span>`).join('')}</div></div>`
+ :`<div class="empty">${ic('cal')}<span>برای این بازه مصرفی ثبت نشده</span></div>`)
+ }catch(e){o.innerHTML='<p class="err" style="margin-top:16px"></p>';o.firstChild.textContent=e.message}}
+function renum(){document.querySelectorAll('.tier .no').forEach((x,i)=>x.textContent=fa(i+1))}
+function tier(t={}){const d=document.createElement('div');d.className='row tier';
+ d.innerHTML=`<span class="no"></span><label>تا سقف (kWh)<input type="number" step="any" min="0" class="up"></label><label>نرخ هر kWh (ریال)<input type="number" step="any" min="0" class="rate" required></label><button type="button" aria-label="حذف پله">${ic('trash')}</button>`;
+ d.querySelector('.up').value=t.upToKwh??'';d.querySelector('.rate').value=t.rialPerKwh??'';
+ d.querySelector('button').onclick=()=>{d.remove();renum()};$('tiers').append(d);renum()}
+async function load(){const s=cfg=await api('/api/settings');$('tiers').replaceChildren();s.tiers.forEach(tier);
+ $('house').value=s.houseKwhPer30Days;$('extra').value=s.extraPercent;$('base').value=s.baseWatts;$('eff').value=+(s.psuEfficiency*100).toFixed(2);$('mon-w').value=s.monitorWatts}
+$('add').onclick=()=>tier();
+$('f').onsubmit=e=>{e.preventDefault();press();report()};
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>today&&quick(b.dataset.q));
+$('s').onsubmit=async e=>{e.preventDefault();const v=i=>+$(i).value,m=$('msg');try{
+ cfg=await api('/api/settings',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({baseWatts:v('base'),psuEfficiency:v('eff')/100,monitorWatts:v('mon-w'),houseKwhPer30Days:v('house'),extraPercent:v('extra'),
+ tiers:[...document.querySelectorAll('.tier')].map(d=>({upToKwh:d.querySelector('.up').value===''?null:+d.querySelector('.up').value,rialPerKwh:+d.querySelector('.rate').value}))})});
+ m.className='';m.textContent='ذخیره شد';now();register();if($('from').value)report()}catch(x){m.className='err';m.textContent=x.message}};
+load().catch(()=>{});now().then(()=>{if(today)quick('month');register()});
+setInterval(()=>document.hidden||now(),2000);setInterval(()=>document.hidden||register(),30000);
+</script></body></html>

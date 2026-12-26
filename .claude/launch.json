@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "powermeter-web",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": ["run", "--project", "PowerMeter.csproj", "--", "--Port=5859", "--DataDir=.dev-data"],
+      "port": 5859
+    }
+  ]
+}
