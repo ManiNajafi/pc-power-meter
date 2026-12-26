@@ -1,27 +1,24 @@
 # PC Power Meter
 
-Windows service and tray app that tracks your PC's electricity use and calculates its cost with tiered tariffs. Persian UI, Jalali dates.
+Windows service and tray app that tracks your PC's electricity use and calculates its cost with tiered tariffs. English and Persian UI.
 
-<div dir="rtl">
+## Features
 
-## امکانات
+- A Windows service reads CPU and GPU energy every 2 seconds and saves it every minute
+- Reports energy, cost and time on between any two dates
+- Tiered rates with taxes and fees, taking the rest of your home's usage into account
+- A desktop app with a tray icon that shows live watts
+- English by default, Persian in Settings. Dates are Gregorian in English and Jalali in Persian
 
-- سرویس ویندوز که مصرف پردازنده و گرافیک را هر ۲ ثانیه می‌خواند و هر دقیقه ذخیره می‌کند
-- گزارش مصرف، هزینه و ساعت روشن بودن بین دو تاریخ شمسی
-- محاسبه‌ی هزینه با نرخ پلکانی، مالیات و عوارض، با در نظر گرفتن مصرف بقیه‌ی خانه
-- برنامه‌ی دسکتاپ با آیکون کنار ساعت که وات لحظه‌ای را نشان می‌دهد
+## Requirements
 
-## پیش‌نیازها
+- Windows 11 (64-bit), WebView2 Runtime and the .NET 10 SDK
+- CPU: the Windows `Energy Meter` counter with a `RAPL_Package0_PKG` instance
+- GPU: an NVIDIA card whose NVML driver reports total energy
 
-- ویندوز ۱۱ (۶۴ بیتی)، WebView2 Runtime و NET 10 SDK.
-- پردازنده: شمارنده‌ی `Energy Meter` ویندوز با نمونه‌ی `RAPL_Package0_PKG`
-- گرافیک: NVIDIA با پشتیبانی NVML از شمارنده‌ی انرژی
+Tested on a Ryzen 7 5700G with an RTX 3060. A sensor that is not found counts as zero.
 
-روی Ryzen 7 5700G و RTX 3060 آزمایش شده است. سنسوری که پیدا نشود صفر حساب می‌شود.
-
-## ساخت و نصب
-
-</div>
+## Build and install
 
 ```powershell
 dotnet publish PowerMeter.csproj -c Release -o publish
@@ -29,17 +26,15 @@ dotnet publish App\PowerMeterApp.csproj -c Release -o publish\app
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-<div dir="rtl">
+The installer asks for administrator rights. Afterwards, open PowerMeter from its shortcut or go to `http://localhost:5858`.
 
-اسکریپت نصب دسترسی ادمین می‌خواهد. بعد از نصب، برنامه را از میانبر PowerMeter یا نشانی `http://localhost:5858` باز کنید. حذف با `uninstall.ps1` انجام می‌شود و داده‌ها در `C:\ProgramData\PowerMeter` می‌مانند.
+To remove it, run `uninstall.ps1`. Recorded data stays in `C:\ProgramData\PowerMeter`.
 
-## دقت
+## Accuracy
 
-مادربرد، رم، دیسک و فن سنسور ندارند و با وات ثابت حساب می‌شوند (پیش‌فرض ۲۵ وات). بازده پاور هم پیش‌فرض ۸۵٪ است. برای دقت بیشتر، این دو را با یک وات‌متر پریزی تنظیم کنید. مصرف زمان خواب و خاموشی ثبت نمی‌شود.
+The motherboard, RAM, disks and fans have no sensor, so they count as a fixed wattage (25 W by default). PSU efficiency defaults to 85%. For better accuracy, tune both in Settings against a plug-in watt meter. Time asleep or switched off is not recorded.
 
-نرخ برق پیش‌فرضی وجود ندارد؛ آن را از قبض خودتان وارد کنید.
-
-</div>
+There are no built-in electricity rates. Enter them from your own bill, in Iranian rials.
 
 ## Development
 

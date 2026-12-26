@@ -1,8 +1,8 @@
 ﻿<!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مصرف برق سیستم</title>
+<title data-fa="مصرف برق سیستم">PC power use</title>
 <!-- UI pass based on "unslop" by Damir Sokolovsky (@heydamir), CC BY 4.0 -->
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fafafa,#141415);--card:light-dark(#fff,#19191b);--up:light-dark(#f4f4f5,#232325);--ink:light-dark(#171717,#ededed);--sub:light-dark(#525252,#a1a1a6);--mute:light-dark(#6b6b6b,#8d8d93);--line:light-dark(#17171716,#ededed17);--bar:light-dark(#c9c9cc,#4a4a4e);--acc:light-dark(#1c6b4a,#62c196);--on:light-dark(#fff,#10241a);--err:light-dark(#b42318,#f0938b);--ease:cubic-bezier(.22,1,.36,1)}
@@ -38,11 +38,11 @@ h2 .i,summary .i,.lab .i{color:var(--mute)}
 .part{display:grid;grid-template-columns:40px 1fr auto;column-gap:12px;align-items:center}
 .tile{grid-row:span 2;width:40px;height:40px;border-radius:10px;background:var(--up);display:grid;place-items:center;color:var(--sub)}.tile .i{width:20px;height:20px}
 .part b{font-weight:500}.track{grid-column:2/4;height:6px;border-radius:3px;background:var(--up);overflow:hidden}
-.track i{display:block;height:100%;border-radius:3px;background:var(--bar);transform-origin:right;transition:transform .5s var(--ease)}.part.max .track i{background:var(--acc)}
+.track i{display:block;height:100%;border-radius:3px;background:var(--bar);transform-origin:left;transition:transform .5s var(--ease)}.part.max .track i{background:var(--acc)}[dir=rtl] .track i{transform-origin:right}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.head{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;margin-bottom:20px}
 label{display:grid;gap:4px;font-size:14px;color:var(--sub)}
-input{font:inherit;color:var(--ink);background:var(--up);border:1px solid var(--line);border-radius:8px;height:40px;padding:0 12px;width:168px}
-.date{direction:ltr;text-align:end}
+input,select{font:inherit;color:var(--ink);background:var(--up);border:1px solid var(--line);border-radius:8px;height:40px;padding:0 12px;width:168px}
+.date{direction:ltr}[dir=rtl] .date{text-align:end}
 button{font:inherit;height:40px;border:1px solid var(--line);background:var(--up);color:var(--ink);border-radius:8px;padding:0 16px;cursor:pointer;transition:background-color .15s,transform .15s}
 button:hover{background:color-mix(in srgb,var(--up),var(--ink) 8%)}button:active{transform:scale(.98)}
 button.main{background:var(--acc);color:var(--on);border-color:transparent}button.main:hover{background:color-mix(in srgb,var(--acc),var(--ink) 12%)}
@@ -62,7 +62,7 @@ button.link{height:auto;padding:0;border:0;background:none;color:var(--acc);font
 .err{color:var(--err)}
 summary{cursor:pointer;list-style:none;font-size:17px;font-weight:500}summary::-webkit-details-marker{display:none}
 summary .chev{margin-inline-start:auto;transition:transform .2s var(--ease)}details[open] .chev{transform:rotate(180deg)}
-fieldset{border:0;border-top:1px solid var(--line);margin:20px 0 0;padding:20px 0 0}legend{float:right;width:100%;margin-bottom:4px;font-weight:500}legend+*{clear:both}
+fieldset{border:0;border-top:1px solid var(--line);margin:20px 0 0;padding:20px 0 0}legend{float:inline-start;width:100%;margin-bottom:4px;font-weight:500}legend+*{clear:both}
 fieldset .row{margin-top:16px}.tier{align-items:end}.no{width:40px;height:40px;border-radius:8px;background:var(--up);display:grid;place-items:center;color:var(--sub)}
 @media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.sum{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){main{padding:12px}.card{padding:16px}.sum{gap:8px}.sum b{font-size:20px}label,input{width:100%}.row>label{flex:1 1 130px}}
@@ -92,104 +92,111 @@ fieldset .row{margin-top:16px}.tier{align-items:end}.no{width:40px;height:40px;b
 <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
 </svg>
 <main>
-<header><span class="logo"><svg class="i"><use href="#bolt"/></svg></span><h1>مصرف برق سیستم</h1><span class="live" id="live" role="status">در حال اتصال</span></header>
+<header><span class="logo"><svg class="i"><use href="#bolt"/></svg></span><h1 data-fa="مصرف برق سیستم">PC power use</h1><span class="live" id="live" role="status" data-fa="در حال اتصال">Connecting</span></header>
 
 <div class="top">
-<section class="meter" aria-label="کنتور لحظه‌ای">
+<section class="meter" aria-label="Live meter">
 <svg viewBox="0 0 320 190" aria-hidden="true"><g id="ticks"></g><g id="needle"><path d="M160 52 164 100H156Z" fill="#c22f1f"/></g></svg>
-<div class="watt"><b id="wall">…</b><span>وات از پریز</span></div>
+<div class="watt"><b id="wall">…</b><span data-fa="وات از پریز">watts at the wall</span></div>
 <div class="slit" aria-hidden="true"><div class="disc" id="disc"></div></div>
-<div class="reg" id="reg" role="img"></div><div class="cap">کیلووات‌ساعت، امروز</div>
+<div class="reg" id="reg" role="img"></div><div class="cap" data-fa="کیلووات‌ساعت، امروز">kWh today</div>
 </section>
-<section class="card parts"><h2><svg class="i"><use href="#bolt"/></svg>برق کجا مصرف می‌شود</h2><div id="parts" style="display:grid;gap:20px"></div>
-<p class="mute">پردازنده و گرافیک از سنسور خوانده می‌شوند و بقیه برآورد است.</p></section>
+<section class="card parts"><h2><svg class="i"><use href="#bolt"/></svg><span data-fa="برق کجا مصرف می‌شود">Where the power goes</span></h2><div id="parts" style="display:grid;gap:20px"></div>
+<p class="mute" data-fa="پردازنده و گرافیک از سنسور خوانده می‌شوند و بقیه برآورد است.">CPU and GPU come from sensors. The rest is an estimate.</p></section>
 </div>
 
 <section class="card">
-<div class="head"><h2><svg class="i"><use href="#chart"/></svg>گزارش بازه</h2>
-<div class="row"><button type="button" data-q="day"><svg class="i"><use href="#sun"/></svg>امروز</button><button type="button" data-q="month"><svg class="i"><use href="#cal"/></svg>این ماه</button><button type="button" data-q="prev"><svg class="i"><use href="#back"/></svg>ماه قبل</button></div></div>
+<div class="head"><h2><svg class="i"><use href="#chart"/></svg><span data-fa="گزارش بازه">Usage report</span></h2>
+<div class="row"><button type="button" data-q="day"><svg class="i"><use href="#sun"/></svg><span data-fa="امروز">Today</span></button><button type="button" data-q="month"><svg class="i"><use href="#cal"/></svg><span data-fa="این ماه">This month</span></button><button type="button" data-q="prev"><svg class="i"><use href="#back"/></svg><span data-fa="ماه قبل">Last month</span></button></div></div>
 <form class="row" id="f">
-<label>از تاریخ<input class="date" id="from" required placeholder="1405/10/01"></label>
-<label>تا تاریخ<input class="date" id="to" required placeholder="1405/10/30"></label>
-<button class="main"><svg class="i"><use href="#check"/></svg>محاسبه</button>
+<label><span data-fa="از تاریخ">From</span><input class="date" id="from" required></label>
+<label><span data-fa="تا تاریخ">To</span><input class="date" id="to" required></label>
+<button class="main"><svg class="i"><use href="#check"/></svg><span data-fa="محاسبه">Calculate</span></button>
 </form><div id="out" aria-live="polite"></div></section>
 
-<section class="card"><details id="set"><summary><svg class="i"><use href="#tune"/></svg>نرخ برق و کالیبراسیون<svg class="i chev"><use href="#chev"/></svg></summary>
+<section class="card"><details id="set"><summary><svg class="i"><use href="#tune"/></svg><span data-fa="تنظیمات">Settings</span><svg class="i chev"><use href="#chev"/></svg></summary>
 <form id="s">
-<fieldset><legend><span class="lab"><svg class="i"><use href="#coins"/></svg>نرخ برق</span></legend>
-<p class="mute">نرخ‌ها را از قبض خودتان وارد کنید. سقف پله‌ها برای ۳۰ روز است و سقف پله‌ی آخر باید خالی بماند.</p>
+<div class="row" style="margin-top:20px"><label><span data-fa="زبان / Language">Language / زبان</span><select id="lang"><option value="en">English</option><option value="fa">فارسی</option></select></label></div>
+<fieldset><legend><span class="lab"><svg class="i"><use href="#coins"/></svg><span data-fa="نرخ برق">Electricity rates</span></span></legend>
+<p class="mute" data-fa="نرخ‌ها را از قبض خودتان وارد کنید. سقف پله‌ها برای ۳۰ روز است و سقف پله‌ی آخر باید خالی بماند.">Enter the rates from your own bill. Tier limits are per 30 days, and the last tier has no limit.</p>
 <div id="tiers"></div>
-<div class="row"><button type="button" id="add"><svg class="i"><use href="#plus"/></svg>افزودن پله</button></div>
+<div class="row"><button type="button" id="add"><svg class="i"><use href="#plus"/></svg><span data-fa="افزودن پله">Add tier</span></button></div>
 <div class="row">
-<label>مصرف ماهانه‌ی بقیه‌ی خانه (kWh)<input type="number" step="any" min="0" id="house"></label>
-<label>مالیات و عوارض (٪)<input type="number" step="any" min="0" id="extra"></label>
+<label><span data-fa="مصرف ماهانه‌ی بقیه‌ی خانه (kWh)">Rest of home, monthly (kWh)</span><input type="number" step="any" min="0" id="house"></label>
+<label><span data-fa="مالیات و عوارض (٪)">Taxes and fees (%)</span><input type="number" step="any" min="0" id="extra"></label>
 </div></fieldset>
-<fieldset><legend><span class="lab"><svg class="i"><use href="#gauge"/></svg>کالیبراسیون</span></legend>
-<p class="mute">اگر وات‌متر پریزی دارید، وات قطعات بدون سنسور را طوری تغییر دهید که عدد کنتور بالا با وات‌متر یکی شود. تغییر روی گزارش‌های قبلی هم اعمال می‌شود.</p>
+<fieldset><legend><span class="lab"><svg class="i"><use href="#gauge"/></svg><span data-fa="کالیبراسیون">Calibration</span></span></legend>
+<p class="mute" data-fa="اگر وات‌متر پریزی دارید، وات قطعات بدون سنسور را طوری تغییر دهید که عدد کنتور بالا با وات‌متر یکی شود. تغییر روی گزارش‌های قبلی هم اعمال می‌شود.">If you have a plug-in watt meter, adjust the watts of parts without a sensor until the meter above matches it. Past reports update too.</p>
 <div class="row">
-<label>قطعات بدون سنسور (وات)<input type="number" step="any" min="0" id="base"></label>
-<label>بازده پاور (٪)<input type="number" step="any" min="50" max="100" id="eff"></label>
-<label>مانیتور (وات)<input type="number" step="any" min="0" id="mon-w"></label>
+<label><span data-fa="قطعات بدون سنسور (وات)">Parts without a sensor (W)</span><input type="number" step="any" min="0" id="base"></label>
+<label><span data-fa="بازده پاور (٪)">PSU efficiency (%)</span><input type="number" step="any" min="50" max="100" id="eff"></label>
+<label><span data-fa="مانیتور (وات)">Monitor (W)</span><input type="number" step="any" min="0" id="mon-w"></label>
 </div></fieldset>
-<div class="row" style="margin-top:24px;align-items:center"><button class="main"><svg class="i"><use href="#check"/></svg>ذخیره</button><span id="msg" role="status"></span></div>
+<div class="row" style="margin-top:24px;align-items:center"><button class="main"><svg class="i"><use href="#check"/></svg><span data-fa="ذخیره">Save</span></button><span id="msg" role="status"></span></div>
 </form></details></section>
 </main>
 <script>
-const $=i=>document.getElementById(i), n=(v,d=0)=>v.toLocaleString('fa-IR',{maximumFractionDigits:d}), fa=s=>String(s).replace(/\d/g,c=>'۰۱۲۳۴۵۶۷۸۹'[c]), ic=i=>`<svg class="i"><use href="#${i}"/></svg>`;
+// The service fills in <html lang>; Persian text sits in data-fa next to the English.
+const FA=document.documentElement.lang=='fa', t=(en,f)=>FA?f:en;
+if(FA)document.querySelectorAll('[data-fa]').forEach(e=>e.textContent=e.dataset.fa);
+const $=i=>document.getElementById(i), n=(v,d=0)=>v.toLocaleString(FA?'fa-IR':'en-US',{maximumFractionDigits:d}), fa=s=>FA?String(s).replace(/\d/g,c=>'۰۱۲۳۴۵۶۷۸۹'[c]):String(s), W=t('W','وات'), ic=i=>`<svg class="i"><use href="#${i}"/></svg>`;
 const MAX=350, angle=w=>-120+240*Math.min(Math.max(w,0),MAX)/MAX;
 let today,cfg;
 {let h='';for(let w=0;w<=MAX;w+=10){const a=(angle(w)-90)*Math.PI/180,big=w%50==0,p=r=>`${160+r*Math.cos(a)} ${150+r*Math.sin(a)}`;
  h+=`<path d="M${p(118)}L${p(big?104:111)}" stroke="#22231f" stroke-width="${big?2:1}"/>`;
  if(big)h+=`<text x="${160+132*Math.cos(a)}" y="${154+132*Math.sin(a)}">${fa(w)}</text>`}$('ticks').innerHTML=h}
 $('needle').style.transform=`rotate(${angle(0)}deg)`;
-async function api(u,o){const r=await fetch(u,o),j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||'مقدار واردشده معتبر نیست.');return j}
-function live(ok,t){$('live').className=ok?'live':'live off';if($('live').textContent!=t)$('live').textContent=t}
+async function api(u,o){const r=await fetch(u,o),j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||t('That value is not valid.','مقدار واردشده معتبر نیست.'));return j}
+function live(ok,s){$('live').className=ok?'live':'live off';if($('live').textContent!=s)$('live').textContent=s}
 function spin(w){const a=$('disc').getAnimations()[0];if(a)a.playbackRate=w/100}
 function parts(j){const c=j.cpuWatts,g=j.gpuWatts,b=cfg.baseWatts,m=cfg.monitorWatts,loss=((c||0)+(g||0)+b)*(1/cfg.psuEfficiency-1);
- const l=[['cpu','پردازنده',c],['gpu','گرافیک',g],['board','مادربرد، رم، دیسک و فن',b],['plug','تلفات پاور',loss]];if(m>0)l.push(['mon','مانیتور',m]);
+ const l=[['cpu',t('CPU','پردازنده'),c],['gpu',t('GPU','گرافیک'),g],['board',t('Motherboard, RAM, disk and fans','مادربرد، رم، دیسک و فن'),b],['plug',t('PSU losses','تلفات پاور'),loss]];if(m>0)l.push(['mon',t('Monitor','مانیتور'),m]);
  const top=Math.max(...l.map(x=>x[2]||0));
- $('parts').innerHTML=l.map(([i,t,w])=>`<div class="part${w===top?' max':''}"><span class="tile">${ic(i)}</span><span>${t}</span><b>${w==null?'سنسور در دسترس نیست':n(w)+' وات'}</b><span class="track"><i style="transform:scaleX(${(w||0)/(j.wallWatts||1)})"></i></span></div>`).join('')}
+ $('parts').innerHTML=l.map(([i,name,w])=>`<div class="part${w===top?' max':''}"><span class="tile">${ic(i)}</span><span>${name}</span><b>${w==null?t('Sensor unavailable','سنسور در دسترس نیست'):n(w)+' '+W}</b><span class="track"><i style="transform:scaleX(${(w||0)/(j.wallWatts||1)})"></i></span></div>`).join('')}
 async function now(){try{const j=await api('/api/now');cfg??=await api('/api/settings');today=j.today;
  const w=j.wallWatts;$('wall').textContent=w==null?'—':n(w);$('needle').style.transform=`rotate(${angle(w||0)}deg)`;spin(w||0);parts(j);
- w==null?live(false,'سنسورها در دسترس نیستند'):live(true,'در حال ثبت')
- }catch{$('wall').textContent='—';spin(0);live(false,'ارتباط با سرویس قطع است')}}
+ w==null?live(false,t('Sensors unavailable','سنسورها در دسترس نیستند')):live(true,t('Recording','در حال ثبت'))
+ }catch{$('wall').textContent='—';spin(0);live(false,t('Service not reachable','ارتباط با سرویس قطع است'))}}
 async function register(){if(!today)return;try{const j=await api('/api/report?'+new URLSearchParams({from:today,to:today}));
  const [a,b]=j.kwh.toFixed(3).padStart(6,'0').split('.'),d=(s,c)=>[...s].map(x=>`<i class="${c}">${fa(x)}</i>`).join('');
- $('reg').innerHTML=d(a,'')+'<em>٫</em>'+d(b,'r');$('reg').setAttribute('aria-label',n(j.kwh,3)+' کیلووات‌ساعت امروز')}catch{}}
+ $('reg').innerHTML=d(a,'')+`<em>${t('.','٫')}</em>`+d(b,'r');$('reg').setAttribute('aria-label',n(j.kwh,3)+t(' kWh today',' کیلووات‌ساعت امروز'))}catch{}}
 function press(q){document.querySelectorAll('[data-q]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q==q))}
 function quick(q){let [y,m]=today.split('/').map(Number),p=x=>String(x).padStart(2,'0');
  if(q=='day'){$('from').value=$('to').value=today}
  else if(q=='month'){$('from').value=`${y}/${p(m)}/01`;$('to').value=today}
  else{if(--m<1){m=12;y--}
-  const leap=[1,5,9,13,17,22,26,30].includes(y%33),d=m<7?31:m<12||leap?30:29;
+  const leap=[1,5,9,13,17,22,26,30].includes(y%33),d=y>1900?new Date(y,m,0).getDate():m<7?31:m<12||leap?30:29;
   $('from').value=`${y}/${p(m)}/01`;$('to').value=`${y}/${p(m)}/${d}`}
  press(q);report()}
 function openSettings(){$('set').open=true;$('set').scrollIntoView({block:'start'})}
 async function report(){const o=$('out');try{
  const j=await api('/api/report?'+new URLSearchParams({from:$('from').value,to:$('to').value})),b=j.buckets;
- const st=(i,t,v)=>`<div><span class="lab">${ic(i)}${t}</span><b>${v}</b></div>`,max=Math.max(...b.map(x=>x.kwh),1e-9),d=max<1?3:max<10?1:0;
+ const st=(i,name,v)=>`<div><span class="lab">${ic(i)}${name}</span><b>${v}</b></div>`,max=Math.max(...b.map(x=>x.kwh),1e-9),d=max<1?3:max<10?1:0;
  const every=Math.ceil(b.length/(innerWidth<600?8:16)),lab=l=>{const p=l.split('/');return fa(p[2]?+p[2]:p[0].slice(2)+'/'+p[1])};
- o.innerHTML=`<div class="sum">${st('bolt','مصرف',`<bdi>${n(j.kwh,j.kwh<1?3:1)}</bdi><small>kWh</small>`)}
- ${st('coins','هزینه',j.costRial==null?'<button type="button" class="link" onclick="openSettings()">وارد کردن نرخ</button>':`${n(j.costRial/10)}<small>تومان</small>`)}
- ${st('clock','مدت روشن بودن',`${n(j.hours,1)}<small>ساعت</small>`)}${st('gauge','میانگین',`${n(j.averageWatts)}<small>وات</small>`)}</div>`
- +(j.startsBeforeRecording?`<p class="mute">ثبت از ${fa(j.recordingSince)} شروع شده و قبل از آن داده‌ای نیست.</p>`:'')
- +(b.length?`<p class="mute">${b[0].label.length>7?'مصرف هر روز':'مصرف هر ماه'}، کیلووات‌ساعت</p><div class="chart"><div class="ax"><span>${n(max,d)}</span><span>${n(max/2,d+1)}</span><span>${n(0)}</span></div><div class="plot">${b.map(x=>`<div class="${x.kwh===max?'hot':''}" style="height:${x.kwh/max*100}%" title="${fa(x.label)}: ${n(x.kwh,3)} kWh، ${n(x.hours,1)} ساعت"></div>`).join('')}</div><div class="xs">${b.map((x,i)=>`<span>${i%every?'':lab(x.label)}</span>`).join('')}</div></div>`
- :`<div class="empty">${ic('cal')}<span>برای این بازه مصرفی ثبت نشده</span></div>`)
+ o.innerHTML=`<div class="sum">${st('bolt',t('Energy','مصرف'),`<bdi>${n(j.kwh,j.kwh<1?3:1)}</bdi><small>kWh</small>`)}
+ ${st('coins',t('Cost','هزینه'),j.costRial==null?`<button type="button" class="link" onclick="openSettings()">${t('Enter rates','وارد کردن نرخ')}</button>`:`${n(FA?j.costRial/10:j.costRial)}<small>${t('rial','تومان')}</small>`)}
+ ${st('clock',t('Time on','مدت روشن بودن'),`${n(j.hours,1)}<small>${t('hours','ساعت')}</small>`)}${st('gauge',t('Average','میانگین'),`${n(j.averageWatts)}<small>${W}</small>`)}</div>`
+ +(j.startsBeforeRecording?`<p class="mute">${t(`Recording started on ${j.recordingSince}. There is no data before that.`,`ثبت از ${fa(j.recordingSince)} شروع شده و قبل از آن داده‌ای نیست.`)}</p>`:'')
+ +(b.length?`<p class="mute">${b[0].label.length>7?t('Energy per day, kWh','مصرف هر روز، کیلووات‌ساعت'):t('Energy per month, kWh','مصرف هر ماه، کیلووات‌ساعت')}</p><div class="chart"><div class="ax"><span>${n(max,d)}</span><span>${n(max/2,d+1)}</span><span>${n(0)}</span></div><div class="plot">${b.map(x=>`<div class="${x.kwh===max?'hot':''}" style="height:${x.kwh/max*100}%" title="${fa(x.label)}: ${n(x.kwh,3)} kWh${t(',','،')} ${n(x.hours,1)} ${t('hours','ساعت')}"></div>`).join('')}</div><div class="xs">${b.map((x,i)=>`<span>${i%every?'':lab(x.label)}</span>`).join('')}</div></div>`
+ :`<div class="empty">${ic('cal')}<span>${t('Nothing recorded in this range','برای این بازه مصرفی ثبت نشده')}</span></div>`)
  }catch(e){o.innerHTML='<p class="err" style="margin-top:16px"></p>';o.firstChild.textContent=e.message}}
 function renum(){document.querySelectorAll('.tier .no').forEach((x,i)=>x.textContent=fa(i+1))}
-function tier(t={}){const d=document.createElement('div');d.className='row tier';
- d.innerHTML=`<span class="no"></span><label>تا سقف (kWh)<input type="number" step="any" min="0" class="up"></label><label>نرخ هر kWh (ریال)<input type="number" step="any" min="0" class="rate" required></label><button type="button" aria-label="حذف پله">${ic('trash')}</button>`;
- d.querySelector('.up').value=t.upToKwh??'';d.querySelector('.rate').value=t.rialPerKwh??'';
+function tier(v={}){const d=document.createElement('div');d.className='row tier';
+ d.innerHTML=`<span class="no"></span><label>${t('Up to (kWh)','تا سقف (kWh)')}<input type="number" step="any" min="0" class="up"></label><label>${t('Rate per kWh (rial)','نرخ هر kWh (ریال)')}<input type="number" step="any" min="0" class="rate" required></label><button type="button" aria-label="${t('Remove tier','حذف پله')}">${ic('trash')}</button>`;
+ d.querySelector('.up').value=v.upToKwh??'';d.querySelector('.rate').value=v.rialPerKwh??'';
  d.querySelector('button').onclick=()=>{d.remove();renum()};$('tiers').append(d);renum()}
 async function load(){const s=cfg=await api('/api/settings');$('tiers').replaceChildren();s.tiers.forEach(tier);
- $('house').value=s.houseKwhPer30Days;$('extra').value=s.extraPercent;$('base').value=s.baseWatts;$('eff').value=+(s.psuEfficiency*100).toFixed(2);$('mon-w').value=s.monitorWatts}
+ $('house').value=s.houseKwhPer30Days;$('extra').value=s.extraPercent;$('base').value=s.baseWatts;$('eff').value=+(s.psuEfficiency*100).toFixed(2);$('mon-w').value=s.monitorWatts;$('lang').value=s.language}
 $('add').onclick=()=>tier();
+$('lang').onchange=()=>$('s').requestSubmit();
+$('from').placeholder=t('2026/12/01','1405/10/01');$('to').placeholder=t('2026/12/31','1405/10/30');
 $('f').onsubmit=e=>{e.preventDefault();press();report()};
 document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>today&&quick(b.dataset.q));
 $('s').onsubmit=async e=>{e.preventDefault();const v=i=>+$(i).value,m=$('msg');try{
- cfg=await api('/api/settings',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({baseWatts:v('base'),psuEfficiency:v('eff')/100,monitorWatts:v('mon-w'),houseKwhPer30Days:v('house'),extraPercent:v('extra'),
+ cfg=await api('/api/settings',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({language:$('lang').value,baseWatts:v('base'),psuEfficiency:v('eff')/100,monitorWatts:v('mon-w'),houseKwhPer30Days:v('house'),extraPercent:v('extra'),
  tiers:[...document.querySelectorAll('.tier')].map(d=>({upToKwh:d.querySelector('.up').value===''?null:+d.querySelector('.up').value,rialPerKwh:+d.querySelector('.rate').value}))})});
- m.className='';m.textContent='ذخیره شد';now();register();if($('from').value)report()}catch(x){m.className='err';m.textContent=x.message}};
+ if((cfg.language=='fa')!=FA)return location.reload();
+ m.className='';m.textContent=t('Saved','ذخیره شد');now();register();if($('from').value)report()}catch(x){m.className='err';m.textContent=x.message}};
 load().catch(()=>{});now().then(()=>{if(today)quick('month');register()});
 setInterval(()=>document.hidden||now(),2000);setInterval(()=>document.hidden||register(),30000);
 </script></body></html>
