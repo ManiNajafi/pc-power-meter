@@ -70,6 +70,7 @@ class MainForm : Form
         _menu.Opening += (_, _) => _autoStart.Checked = AutoStartOn();
         _tray.ContextMenuStrip = _menu;
         _tray.MouseClick += (_, e) => { if (e.Button == MouseButtons.Left) ShowWindow(); };
+        AutoStartByDefault();
         ApplyLanguage();
         SetTray("–", _status.Text);
         _tray.Visible = true;
@@ -168,6 +169,17 @@ class MainForm : Form
     {
         using var key = Registry.CurrentUser.OpenSubKey(RunKey);
         return key?.GetValue(RunName) is not null;
+    }
+
+    /// <summary>Turns autostart on once, at the installed copy's first run. After that the menu choice stands.</summary>
+    static void AutoStartByDefault()
+    {
+        var programFiles = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles) + Path.DirectorySeparatorChar;
+        if (!Application.ExecutablePath.StartsWith(programFiles, StringComparison.OrdinalIgnoreCase)) return;
+        using var key = Registry.CurrentUser.CreateSubKey(@"Software\PowerMeterApp");
+        if (key.GetValue("AutoStartSet") is not null) return;
+        if (!AutoStartOn()) ToggleAutoStart();
+        key.SetValue("AutoStartSet", 1);
     }
 
     static void ToggleAutoStart()

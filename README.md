@@ -7,7 +7,7 @@ Windows service and tray app that tracks your PC's electricity use and calculate
 - A Windows service reads CPU and GPU energy every 2 seconds and saves it every minute
 - Reports energy, cost and time on between any two dates
 - Tiered rates with taxes and fees, taking the rest of your home's usage into account
-- A desktop app with a tray icon that shows live watts
+- A desktop app with a tray icon that shows live watts. It starts with Windows after its first run; turn that off from the icon's right-click menu
 - English by default, Persian in Settings. Dates are Gregorian in English and Jalali in Persian
 
 ## Requirements
